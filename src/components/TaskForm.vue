@@ -18,10 +18,10 @@ function handleAdd() {
 <template>
     <form @submit.prevent="handleAdd">
         <div class="form-group">
-            <input v-model="text" placeholder="Nueva tarea" required />
+            <input v-model="text" placeholder="Nueva tarea" aria-label="Nueva tarea" required />
         </div>
         <div class="form-group">
-            <input type="datetime-local" v-model="dueDate" required />
+            <input type="datetime-local" v-model="dueDate" aria-label="Fecha límite" required />
         </div>
         <button type="submit">Añadir</button>
     </form>
