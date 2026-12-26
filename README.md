@@ -1,39 +1,37 @@
 # vue-pinia-app
 
-This template should help get you started developing with Vue 3 in Vite.
+Lista de tareas hecha con Vue 3, Pinia, TypeScript y Vite. Cada tarea tiene un
+texto y una fecha límite; se pueden marcar como hechas y borrar, y se muestran
+ordenadas por fecha. Se guardan en el `localStorage` del navegador, así que se
+conservan al recargar la página.
 
-## Recommended IDE Setup
+## Puesta en marcha
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Requiere Node 24 (ver `.nvmrc`).
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run type-check` | Comprueba los tipos con `vue-tsc` |
+| `npm run lint` | ESLint, corrigiendo lo que pueda |
+| `npm run format` | Da formato a `src/` con Prettier |
+| `npm test` | Tests con Vitest |
+| `npm run build` | Comprueba tipos y compila en `dist/` |
+| `npm run preview` | Sirve la compilación en local |
 
-```sh
-npm run build
-```
+## Estructura
 
-### Lint with [ESLint](https://eslint.org/)
+- `src/stores/taskStore.ts`: estado de las tareas y su guardado.
+- `src/components/`: formulario, lista y tarea.
+- `src/views/HomeView.vue`: página principal.
 
-```sh
-npm run lint
-```
+## Versión de TypeScript
+
+TypeScript está fijado a `~6.0.3`. `vue-tsc` 3.4.4 no funciona con la 7: carga
+`typescript/lib/tsc`, que ese paquete ya no expone, y falla con
+`ERR_PACKAGE_PATH_NOT_EXPORTED`. Se podrá subir cuando `vue-tsc` la admita.
