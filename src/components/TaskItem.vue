@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Task } from '@/types/Task'
-import { defineProps, computed } from 'vue'
+import { computed } from 'vue'
 import { useTaskStore } from '@/stores/taskStore'
 
 const props = defineProps<{ task: Task }>()
@@ -16,11 +16,29 @@ const formattedDueDate = computed(() => {
 </script>
 
 <template>
-    <li :style="{ textDecoration: task.done ? 'line-through' : 'none' }">
-        <div class="info" @click="toggle">
+    <li>
+        <label :style="{ textDecoration: task.done ? 'line-through' : 'none' }">
+            <input type="checkbox" :checked="task.done" @change="toggle" />
             <span>{{ task.text }}</span>
             <small>{{ formattedDueDate }}</small>
-        </div>
-        <button @click="remove">❌</button>
+        </label>
+        <button type="button" :aria-label="`Borrar ${task.text}`" @click="remove">❌</button>
     </li>
 </template>
+
+<style scoped>
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+</style>
